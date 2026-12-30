@@ -10,3 +10,7 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# 1. Protect Network Data Models
+-keep class com.picasothedeal.threatmatrix.data.** { *; }
+# 2. Protect ViewModels
+-keep class * extends androidx.lifecycle.ViewModel { *; }

@@ -8,6 +8,7 @@
 .gradle/
 build/
 app/build/
+app/release/
 !gradle/wrapper/gradle-wrapper.jar
 
 # Android Studio / IntelliJ IDEA
