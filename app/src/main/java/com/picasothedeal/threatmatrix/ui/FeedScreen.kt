@@ -45,7 +45,6 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.picasothedeal.threatmatrix.data.FeedItem
 import com.picasothedeal.threatmatrix.data.Filters
-import com.picasothedeal.threatmatrix.data.Pulse
 import com.picasothedeal.threatmatrix.data.Range
 import com.picasothedeal.threatmatrix.data.SEVERITIES
 import com.picasothedeal.threatmatrix.data.Sort
@@ -154,7 +153,7 @@ private fun Index(viewModel: ThreatViewModel, dark: Boolean) {
                 )
             }
         }
-        if (feed != null) item(key = "footer") { Footer(feed.pulse) }
+        if (feed != null) item(key = "footer") { Footer() }
     }
 }
 
@@ -502,7 +501,7 @@ private fun Empty(title: String, text: String, action: String? = null, onAction:
 }
 
 @Composable
-private fun Footer(pulse: Pulse) {
+private fun Footer() {
     val palette = LocalPalette.current
     Column(Modifier.padding(horizontal = GUTTER, vertical = 40.dp), Arrangement.spacedBy(8.dp)) {
         Rule(strong = true)
@@ -510,26 +509,8 @@ private fun Footer(pulse: Pulse) {
             Logo(Modifier.size(22.dp))
             Label("Threat Matrix")
         }
-        pulse.infocon?.let { level ->
-            Row {
-                Label("SANS ISC threat level: ", color = palette.faint)
-                Label(
-                    level,
-                    color = when (level) {
-                        "green" -> palette.low
-                        "yellow" -> palette.medium
-                        "orange" -> palette.high
-                        "red" -> palette.critical
-                        else -> palette.ink
-                    }
-                )
-            }
-        }
-        if (pulse.ports.isNotEmpty()) {
-            Label("Most probed ports: " + pulse.ports.take(6).joinToString(" ") { it.port.toString() }, color = palette.faint)
-        }
         Label(
-            "Data: CISA KEV, NVD, CIRCL, GitHub Advisories, FIRST EPSS, ransomware.live, SANS ISC, public news feeds",
+            "Data: CISA KEV, NVD, CIRCL, GitHub Advisories, FIRST EPSS, ransomware.live, public news feeds",
             color = palette.faint
         )
     }

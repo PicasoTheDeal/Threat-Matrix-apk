@@ -38,24 +38,13 @@ data class SourceStatus(
     val count: Int = 0
 )
 
-data class ProbedPort(
-    val port: Int = 0,
-    val records: Long = 0
-)
-
-data class Pulse(
-    val infocon: String? = null,
-    val ports: List<ProbedPort> = emptyList()
-)
-
 data class Feed(
     val version: String = "",
     // seconds since 1970
     val generatedAt: Long = 0,
     val pending: Int = 0,
     val sources: List<SourceStatus> = emptyList(),
-    val items: List<FeedItem> = emptyList(),
-    val pulse: Pulse = Pulse()
+    val items: List<FeedItem> = emptyList()
 )
 
 data class Comment(
